@@ -7,6 +7,34 @@
 
 Build Kotlin projects with Nix.
 
+## Usage
+
+### Generate or update Gradle dependency lockfile (`deps.json`)
+
+Gradle dependencies are locked via nixpkgs' `gradle.fetchDeps` (`mitm-cache`) so Nix builds remain reproducible and offline. Run this whenever dependencies in `gradle/libs.versions.toml` or `*.gradle.kts` change:
+
+```bash
+nix run .#update-deps -- ./deps.json
+```
+
+### Build and run
+
+```bash
+nix build
+./result/bin/kotlin-nix-template
+
+# Or run directly:
+nix run
+```
+
+### Development shell
+
+```bash
+nix develop
+```
+
+If you use `direnv`, the included `.envrc` loads the flake automatically.
+
 # License
 
 This project is licensed under the terms of the [MIT license](LICENSE).
